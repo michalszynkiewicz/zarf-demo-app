@@ -1,0 +1,32 @@
+replicaCount: 1
+
+image:
+  repository: zarf-showoff-app
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8081
+
+ingress:
+  enabled: false
+  className: ""
+  host: ""
+  tls: []
+
+# Application configuration
+config:
+  port: "8081"
+  authDisabled: "false"
+  keycloakUrl: "http://keycloak:8080/realms/myrealm"
+  adminPageColor: "#ff6b6b"
+  userPageColor: "#4ecdc4"
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 64Mi
+  requests:
+    cpu: 50m
+    memory: 32Mi
